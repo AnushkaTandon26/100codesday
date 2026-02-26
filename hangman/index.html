@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hangman Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    
+    <div class="left">
+        <div class="gallows">
+            <div class="floor"></div>
+            <div class="post"></div>
+            <div class="beam"></div>
+            <div class="rope"></div>
+
+            <div class="head part"></div>
+            <div class="body part"></div>
+            <div class="left-arm part"></div>
+            <div class="right-arm part"></div>
+            <div class="left-leg part"></div>
+            <div class="right-leg part"></div>
+        </div>
+    </div>
+
+    <div class="right">
+        <h1>Hangman Game</h1>
+
+        <div class="theme-buttons">
+            <button data-theme="0">City</button>
+            <button data-theme="1">Fruit</button>
+            <button data-theme="2">French Food</button>
+        </div>
+
+        <div id="themeDisplay"></div>
+        <div id="result"></div>
+        <div id="word"></div>
+        <div id="keyboard"></div>
+
+        <button id="newGame">New Game</button>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

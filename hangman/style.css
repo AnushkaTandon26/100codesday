@@ -1,0 +1,145 @@
+body{
+    margin:0;
+    background:#333;
+    color:white;
+    font-family:Arial;
+}
+
+.container{
+    display:flex;
+    justify-content:space-around;
+    align-items:center;
+    height:100vh;
+}
+
+.left{
+    width:300px;
+}
+
+.right{
+    width:500px;
+}
+
+h1{
+    margin-bottom:10px;
+}
+
+#word{
+    font-size:40px;
+    letter-spacing:10px;
+    margin:15px 0;
+}
+
+#result{
+    font-size:30px;
+    height:40px;
+}
+
+button{
+    padding:6px 12px;
+    margin:3px;
+    cursor:pointer;
+}
+
+#keyboard button{
+    width:35px;
+    height:35px;
+}
+
+.gallows{
+    position:relative;
+    height:300px;
+}
+
+.floor{
+    width:180px;
+    height:10px;
+    background:#777;
+    position:absolute;
+    bottom:0;
+}
+
+.post{
+    width:10px;
+    height:220px;
+    background:#777;
+    position:absolute;
+    bottom:10px;
+    left:60px;
+}
+
+.beam{
+    width:100px;
+    height:10px;
+    background:#777;
+    position:absolute;
+    top:20px;
+    left:60px;
+}
+
+.rope{
+    width:5px;
+    height:40px;
+    background:#777;
+    position:absolute;
+    top:30px;
+    left:155px;
+}
+
+.part{
+    position:absolute;
+    visibility:hidden;
+    background:khaki;
+}
+
+.head{
+    width:30px;
+    height:30px;
+    border-radius:50%;
+    top:70px;
+    left:140px;
+}
+
+.body{
+    width:6px;
+    height:60px;
+    top:100px;
+    left:152px;
+}
+
+.left-arm{
+    width:40px;
+    height:6px;
+    top:120px;
+    left:112px;
+    transform:rotate(30deg);
+}
+
+.right-arm{
+    width:40px;
+    height:6px;
+    top:120px;
+    left:152px;
+    transform:rotate(-30deg);
+}
+
+.left-leg{
+    width:40px;
+    height:6px;
+    top:170px;
+    left:112px;
+    transform:rotate(-30deg);
+}
+
+.right-leg{
+    width:40px;
+    height:6px;
+    top:170px;
+    left:152px;
+    transform:rotate(30deg);
+}
+
+#newGame{
+    display:none;
+    margin-top:15px;
+}

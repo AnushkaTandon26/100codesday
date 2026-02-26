@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Snake Game</title>
+<style>
+body{
+    background:#111;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    font-family:Arial;
+    color:white;
+}
+
+h1{
+    margin:10px;
+}
+
+#score{
+    font-size:30px;
+    margin-bottom:10px;
+}
+
+canvas{
+    background:#222;
+    border:4px solid #00ffcc;
+    box-shadow:0 0 20px #00ffcc;
+}
+
+button{
+    margin-top:15px;
+    padding:8px 20px;
+    font-size:16px;
+    background:#00ffcc;
+    border:none;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Snake Game</h1>
+<div id="score">Score: 0</div>
+<canvas id="game" width="400" height="400"></canvas>
+<button onclick="location.reload()">Restart</button>
+
+<script>
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+
+let snake = [{x:200,y:200}];
+let food = randomFood();
+let dx = 10;
+let dy = 0;
+let score = 0;
+let gameInterval;
+
+// start game loop
+startGame();
+
+document.addEventListener("keydown", changeDirection);
+
+function startGame(){
+    gameInterval = setInterval(draw,120);
+}
+
+function draw(){
+    if(gameOver()){
+        clearInterval(gameInterval);
+        alert("GAME OVER");
+        return;
+    }
+
+    clearBoard();
+    drawFood();
+    moveSnake();
+    drawSnake();
+}
+
+function clearBoard(){
+    ctx.fillStyle="#222";
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+}
+
+function drawSnake(){
+    ctx.fillStyle="#00ffcc";
+    snake.forEach(part=>{
+        ctx.fillRect(part.x,part.y,10,10);
+    });
+}
+
+function moveSnake(){
+    const head = {x:snake[0].x + dx, y:snake[0].y + dy};
+    snake.unshift(head);
+
+    if(head.x===food.x && head.y===food.y){
+        score++;
+        document.getElementById("score").innerText="Score: "+score;
+        food=randomFood();
+    }else{
+        snake.pop();
+    }
+}
+
+function drawFood(){
+    ctx.fillStyle="red";
+    ctx.fillRect(food.x,food.y,10,10);
+}
+
+function changeDirection(e){
+    const key = e.keyCode;
+
+    if(key===37 && dx!==10){ dx=-10; dy=0; }
+    if(key===38 && dy!==10){ dx=0; dy=-10; }
+    if(key===39 && dx!==-10){ dx=10; dy=0; }
+    if(key===40 && dy!==-10){ dx=0; dy=10; }
+}
+
+function gameOver(){
+    const head = snake[0];
+
+    // wall collision
+    if(head.x<0 || head.x>=canvas.width ||
+       head.y<0 || head.y>=canvas.height){
+        return true;
+    }
+
+    // self collision
+    for(let i=1;i<snake.length;i++){
+        if(head.x===snake[i].x && head.y===snake[i].y){
+            return true;
+        }
+    }
+
+    return false;
+}
+
+function randomFood(){
+    return {
+        x: Math.floor(Math.random()*40)*10,
+        y: Math.floor(Math.random()*40)*10
+    };
+}
+</script>
+
+</body>
+</html>

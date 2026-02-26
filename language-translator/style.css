@@ -1,0 +1,46 @@
+body{
+    background:#0e0e17;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    font-family:Arial;
+}
+
+.container{
+    background:#1e1e2f;
+    padding:30px;
+    border-radius:12px;
+    width:400px;
+    text-align:center;
+    color:white;
+}
+
+textarea{
+    width:100%;
+    height:100px;
+    margin:10px 0;
+    border-radius:6px;
+    border:none;
+    padding:10px;
+}
+
+.controls{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+select{
+    padding:6px;
+}
+
+button{
+    background:#4CAF50;
+    border:none;
+    padding:10px 15px;
+    margin:5px;
+    border-radius:6px;
+    color:white;
+    cursor:pointer;
+}

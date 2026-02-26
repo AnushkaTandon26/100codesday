@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Cute Cat Dressing Room</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:#ececec;
+font-family:Arial;
+}
+
+.container{
+display:flex;
+gap:2rem;
+align-items:center;
+}
+
+/* MAIN CIRCLE */
+.wrapper{
+height:300px;
+width:300px;
+background:linear-gradient(135deg,#7b7cf7,#5c63d8);
+border-radius:50%;
+position:relative;
+overflow:hidden;
+}
+
+/* HEAD */
+.head{
+height:130px;
+width:150px;
+background:#f4f4f4;
+border-radius:50%;
+position:absolute;
+bottom:60px;
+left:50%;
+transform:translateX(-50%);
+}
+
+/* EARS */
+.ears{
+position:absolute;
+bottom:140px;
+left:50%;
+transform:translateX(-50%);
+display:flex;
+gap:70px;
+}
+
+.ear{
+height:60px;
+width:60px;
+background:#f4f4f4;
+border-radius:20% 60% 0 60%;
+transform:rotate(60deg);
+}
+
+.ear:first-child{
+transform:rotateY(180deg) rotate(60deg);
+}
+
+/* EYES */
+.eyes{
+position:absolute;
+bottom:60px;
+left:50%;
+transform:translateX(-50%);
+display:flex;
+gap:50px;
+}
+
+.eye{
+height:25px;
+width:25px;
+background:black;
+border-radius:50%;
+}
+
+/* NOSE */
+.nose{
+position:absolute;
+bottom:40px;
+left:50%;
+transform:translateX(-50%) rotate(45deg);
+height:18px;
+width:18px;
+background:black;
+border-radius:100% 10px 10px 10px;
+}
+
+/* MOUTH */
+.mouth{
+position:absolute;
+bottom:20px;
+left:50%;
+transform:translateX(-50%);
+font-size:20px;
+}
+
+/* GLASSES */
+.glasses{
+position:absolute;
+bottom:105px;
+left:50%;
+transform:translateX(-50%);
+display:flex;
+gap:20px;
+opacity:0;
+transition:.3s;
+}
+
+.glass{
+height:40px;
+width:40px;
+border-radius:50%;
+border:4px solid black;
+}
+
+.glasses::before{
+content:"";
+position:absolute;
+width:25px;
+height:4px;
+background:black;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+}
+
+.show-glasses{
+opacity:1;
+}
+
+/* HAT */
+.hat{
+position:absolute;
+bottom:400px;
+left:50%;
+transform:translateX(-50%);
+width:80px;
+height:90px;
+background:black;
+border-radius:10px;
+transition:.3s;
+}
+
+/* TIE */
+.tie{
+position:absolute;
+bottom:-80px;
+left:50%;
+transform:translateX(-50%);
+width:25px;
+height:50px;
+background:black;
+transition:.3s;
+}
+
+/* CONTROLS */
+.controls{
+display:flex;
+flex-direction:column;
+gap:20px;
+}
+
+.controls input{
+display:none;
+}
+
+.controls label{
+width:50px;
+height:50px;
+border-radius:50%;
+background:#f290b2;
+display:flex;
+justify-content:center;
+align-items:center;
+cursor:pointer;
+position:relative;
+font-size:20px;
+}
+
+.controls label:hover::before{
+content:attr(data-text);
+position:absolute;
+left:60px;
+background:#7b7cf7;
+color:white;
+padding:3px 6px;
+border-radius:5px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="wrapper">
+
+<div class="ears">
+<div class="ear"></div>
+<div class="ear"></div>
+</div>
+
+<div class="head">
+<div class="eyes">
+<div class="eye"></div>
+<div class="eye"></div>
+</div>
+<div class="nose"></div>
+<div class="mouth">^</div>
+</div>
+
+<div class="hat"></div>
+
+<div class="glasses">
+<div class="glass"></div>
+<div class="glass"></div>
+</div>
+
+<div class="tie"></div>
+
+</div>
+
+<div class="controls">
+
+<input type="checkbox" id="eyeglasses">
+<label data-text="Glasses" for="eyeglasses">👓</label>
+
+<input type="checkbox" id="hat">
+<label data-text="Hat" for="hat">🎩</label>
+
+<input type="checkbox" id="tie">
+<label data-text="Tie" for="tie">👔</label>
+
+</div>
+
+</div>
+
+<script>
+
+const hatcheck=document.querySelector("#hat");
+const glassescheck=document.querySelector("#eyeglasses");
+const tiecheck=document.querySelector("#tie");
+
+const hat=document.querySelector(".hat");
+const glasses=document.querySelector(".glasses");
+const tie=document.querySelector(".tie");
+
+hatcheck.addEventListener("change",()=>{
+hat.style.bottom = hatcheck.checked ? "165px":"400px";
+});
+
+glassescheck.addEventListener("change",()=>{
+if(glassescheck.checked){
+ glasses.classList.add("show-glasses");
+}else{
+ glasses.classList.remove("show-glasses");
+}
+});
+
+tiecheck.addEventListener("change",()=>{
+tie.style.bottom = tiecheck.checked ? "10px":"-80px";
+});
+
+</script>
+
+</body>
+</html>

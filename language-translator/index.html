@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Language Translator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Language Translator</h2>
+
+    <textarea id="inputText" placeholder="Enter text"></textarea>
+
+    <div class="controls">
+
+        <select id="fromLang">
+            <option value="en">English</option>
+            <option value="hi">Hindi</option>
+            <option value="es">Spanish</option>
+            <option value="fr">French</option>
+        </select>
+
+        <span>➡</span>
+
+        <select id="toLang">
+            <option value="hi">Hindi</option>
+            <option value="en">English</option>
+            <option value="es">Spanish</option>
+            <option value="fr">French</option>
+        </select>
+
+    </div>
+
+    <button id="translateBtn">Translate</button>
+
+    <textarea id="outputText" placeholder="Translation" readonly></textarea>
+
+    <div class="buttons">
+        <button id="copyBtn">Copy</button>
+        <button id="speakBtn">Speak</button>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
